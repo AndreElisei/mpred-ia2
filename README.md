@@ -23,4 +23,4 @@ Siga as etapas abaixo para configurar o ambiente local e rodar a aplicação na 
 1. **Pré-requisitos:** Certifique-se de ter o [Node.js](https://nodejs.org/) instalado.
 2. **Clone o repositório:**
    ```bash
-   git clone <LINK_DO_SEU_REPOSITORIO_AQUI>
+   git clone [https://github.com/AndreElisei/mpred-ia2.git](https://github.com/AndreElisei/mpred-ia2.git)
