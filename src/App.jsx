@@ -1,27 +1,24 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-
-// Importação dos nossos componentes e páginas (vamos criá-los no próximo passo)
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import Dashboard from './pages/Dashboard';
 import ListaAtivos from './pages/ListaAtivos';
 import DetalhesAtivo from './pages/DetalhesAtivo';
 import Pagina404 from './pages/Pagina404';
+import './App.css';
 
 function App() {
   return (
-    <BrowserRouter>
-      {/* O Header fica fora do <Routes> para aparecer em todas as páginas */}
+    <Router>
       <Header />
-      
-      <main style={{ padding: '20px', fontFamily: 'Arial, sans-serif' }}>
+      <main style={{ padding: '20px' }}>
         <Routes>
           <Route path="/" element={<Dashboard />} />
-          <Route path="/equipamentos" element={<ListaAtivos />} />
-          <Route path="/equipamentos/:id" element={<DetalhesAtivo />} />
+          <Route path="/ativos" element={<ListaAtivos />} />
+          <Route path="/ativos/:id" element={<DetalhesAtivo />} />
           <Route path="*" element={<Pagina404 />} />
         </Routes>
       </main>
-    </BrowserRouter>
+    </Router>
   );
 }
 

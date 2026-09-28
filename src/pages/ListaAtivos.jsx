@@ -1,34 +1,35 @@
 import { useState, useEffect } from 'react';
 import AssetCard from '../components/AssetCard';
 import FeedbackAlert from '../components/FeedbackAlert';
-import dbData from '../data/db.json'; // Importando o JSON simulando a API
 
-export default function ListaAtivos() {
+function ListaAtivos() {
   const [ativos, setAtivos] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [alerta, setAlerta] = useState(null);
 
   useEffect(() => {
-    // Simulando requisição (fetch)
-    setTimeout(() => {
-      setAtivos(dbData.equipamentos);
-      setLoading(false);
-    }, 1000);
+    const carregarAtivos = async () => {
+      try {
+        const response = await fetch('http://127.0.0.1:8000/ativos');
+        const data = await response.json();
+        setAtivos(data);
+      } catch (error) {
+        setAlerta({ tipo: 'erro', mensagem: 'Erro ao conectar com a API Python.' });
+      }
+    };
+    carregarAtivos();
   }, []);
 
   return (
-    <div>
-      <h2>Equipamentos Monitorados</h2>
-      <p>Gerenciamento preditivo de máquinas rotativas e estáticas.</p>
-
-      {loading && <p>⏳ Carregando base de dados dos ativos...</p>}
-      
-      {!loading && ativos.length === 0 && (
-        <FeedbackAlert message="⚠️ Nenhum equipamento cadastrado na base." type="error" />
-      )}
-
-      {!loading && ativos.map(ativo => (
-        <AssetCard key={ativo.id} asset={ativo} />
-      ))}
+    <div className="container">
+      <h2>Painel Geral de Ativos</h2>
+      {alerta && <FeedbackAlert tipo={alerta.tipo} mensagem={alerta.mensagem} />}
+      <div className="grid">
+        {ativos.map(ativo => (
+          <AssetCard key={ativo.id} ativo={ativo} />
+        ))}
+      </div>
     </div>
   );
 }
+
+export default ListaAtivos;

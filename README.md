@@ -1,26 +1,43 @@
-# ⚙️ MPred-IA (Front-end)
+# RCM 4.0 - Dashboard de Gestão de Ativos
 
-## Descrição do Projeto
-O **MPred-IA** é uma Single Page Application (SPA) desenvolvida em React para a governança e o gerenciamento preditivo de ativos industriais. O objetivo da aplicação é fornecer uma interface clara e responsiva para que gestores de manutenção possam monitorar a saúde de máquinas rotativas e estáticas, visualizando status operacionais e indicadores críticos (como temperatura de mancais) em tempo real, facilitando a tomada de decisão rápida e evitando paradas não planejadas.
+Este repositório contém a Interface (Front-end) do sistema RCM 4.0 (MVP 3), desenvolvida como requisito para a pós-graduação em Desenvolvimento Full-Stack da PUC-Rio.
 
-## Estrutura e Componentização
-O projeto foi estruturado com foco na reutilização de código e separação de responsabilidades, utilizando os seguintes componentes principais:
-* **Header:** Barra de navegação global que identifica a rota atual.
-* **AssetCard:** Componente de exibição de dados resumidos na listagem de equipamentos.
-* **CustomButton:** Botão padronizado para ações de navegação e interação.
-* **FeedbackAlert:** Sistema de alertas visuais para informar o usuário sobre carregamentos, sucessos ou erros (ex: falha de comunicação ou base de dados vazia).
+Esta aplicação React oferece um painel gerencial (Dashboard) focado na disponibilidade de ativos industriais e gestão de ordens de serviço. Ela consome a API Back-end desenvolvida em Python para exibir telemetria em tempo real, calcular o MTTR (Mean Time To Repair), emitir diagnósticos automáticos e despachar equipas de manutenção com base na distância geográfica do equipamento.
 
 ## Tecnologias Utilizadas
-* React (Vite)
-* React Router DOM (Navegação SPA e Hooks: `useNavigate`, `useParams`, `useLocation`)
-* JavaScript / CSS Inline
-* Leitura de dados simulada via arquivo JSON local.
+
+- **React** (Biblioteca de interfaces de utilizador)
+- **Vite** (Build tool e servidor de desenvolvimento local)
+- **React Router** (Navegação SPA)
+- **Docker**
+
+## Estrutura e Funcionalidades
+
+- **Dashboard:** Resumo executivo exibindo a volumetria de ativos e o status operacional (Operacional vs. Parada).
+- **Painel de Ativos:** Gestão da frota com localização (GPS), distância calculada da base técnica e exclusão de registos.
+- **Detalhes e Telemetria:** Painel em tempo real atualizando métricas de vibração e temperatura, apresentando o diagnóstico gerado e permitindo o despacho logístico (criação e finalização de Ordens de Serviço).
 
 ## Instruções de Instalação e Execução
 
-Siga as etapas abaixo para configurar o ambiente local e rodar a aplicação na sua máquina:
+### Opção 1: Execução via Docker (Integrado)
 
-1. **Pré-requisitos:** Certifique-se de ter o [Node.js](https://nodejs.org/) instalado.
-2. **Clone o repositório:**
-   ```bash
-   git clone [https://github.com/AndreElisei/mpred-ia2.git](https://github.com/AndreElisei/mpred-ia2.git)
+Este Front-end está configurado para ser orquestrado via Docker Compose através do repositório do Back-end.
+Para executar a infraestrutura completa:
+1. Clone o repositório da API Principal e este repositório para a mesma diretoria no seu computador.
+2. Navegue para a pasta da API Principal e execute:
+   docker compose up --build
+3. A interface do utilizador estará disponível no navegador em: `http://localhost:5173`
+
+### Opção 2: Execução Local (Manual)
+
+Se pretender correr apenas o ambiente React localmente para desenvolvimento:
+
+1. Clone este repositório:
+   git clone https://github.com/AndreElisei/mpred-ia-front.git
+   cd mpred-ia-front
+2. Instale as dependências do Node.js:
+   npm install
+3. Inicie o servidor de desenvolvimento:
+   npm run dev
+4. Aceda ao endereço gerado no terminal (por norma `http://localhost:5173`).
+*(Lembre-se que para as funcionalidades de telemetria funcionarem plenamente, a API Python deve estar a correr na porta 8000).*
